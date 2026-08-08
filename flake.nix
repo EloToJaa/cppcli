@@ -43,6 +43,7 @@
         in {
           default = pkgs.mkShell {
             packages = with pkgs; [
+              bear
               premake5
               gcc
               clang-tools

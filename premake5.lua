@@ -24,7 +24,7 @@ workspace "cppcli"
 
 project "cppcli-core"
     kind "StaticLib"
-    files { "core/src/**.cpp", "core/include/**.hpp" }
+    files { "core/src/**.cpp", "core/src/**.hpp", "core/include/**.hpp" }
     includedirs { "core/include" }
 
 project "cppcli"

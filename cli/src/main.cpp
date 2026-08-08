@@ -20,8 +20,8 @@ namespace {
 
 int run_conversion(const std::string &input_path, const std::string &from,
                    const std::string &to) {
-  const auto input_format = cppcli::parse_format(from);
-  const auto output_format = cppcli::parse_format(to);
+  const auto &input_format = cppcli::format_for(from);
+  const auto &output_format = cppcli::format_for(to);
 
   if (input_path == "-") {
     std::print(

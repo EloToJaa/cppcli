@@ -20,6 +20,13 @@ XML uses a natural mapping: object keys become element names, repeated elements 
 
 TOML output requires an object at the document root and rejects null values because TOML cannot represent them.
 
+## Library
+
+Each format is an independent class derived from `cppcli::Format`. Interfaces call
+`cppcli::convert(input, input_format, output_format)`, so adding another format only
+requires a class implementing `name()`, `parse()`, and `serialize()`. Register an
+instance in `format_for()` only when the CLI should recognize its name.
+
 ## Build
 
 Enter the Nix development shell to obtain Premake, the compiler, and libraries:
@@ -27,9 +34,11 @@ Enter the Nix development shell to obtain Premake, the compiler, and libraries:
 ```sh
 nix develop
 premake5 gmake
-make -C build config=release
+bear -- make -C build -B config=release
 ./build/bin/Release/cppcli --help
 ```
+
+Bear writes `compile_commands.json`, allowing clangd to resolve the core include path and Nix-provided libraries.
 
 Run the package directly with `nix run -- convert ...`, or build it with `nix build`.
 
