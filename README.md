@@ -1,2 +1,19 @@
 # cppcli
-An example c++ CLI app
+
+An example C++20 command-line application with a dependency-free command parser.
+
+## Build
+
+```sh
+premake5 gmake
+make -C build config=release
+```
+
+Run `./build/bin/Release/cppcli --help` for available commands.
+
+## Nix
+
+```sh
+nix run
+nix develop
+```
