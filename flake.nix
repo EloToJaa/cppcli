@@ -13,12 +13,17 @@
         in {
           default = pkgs.stdenv.mkDerivation {
             pname = "cppcli";
-            version = "0.1.0";
+            version = "0.2.0";
             src = self;
             nativeBuildInputs = [ pkgs.premake5 ];
+            buildInputs = with pkgs; [ cli11 nlohmann_json pugixml tomlplusplus yaml-cpp ];
+            doCheck = true;
             buildPhase = ''
               premake5 gmake
               make -C build config=release
+            '';
+            checkPhase = ''
+              build/bin/Release/cppcli-tests
             '';
             installPhase = ''
               install -Dm755 build/bin/Release/cppcli $out/bin/cppcli
@@ -37,7 +42,16 @@
         let pkgs = import nixpkgs { inherit system; };
         in {
           default = pkgs.mkShell {
-            packages = [ pkgs.premake5 pkgs.gcc pkgs.clang-tools ];
+            packages = with pkgs; [
+              premake5
+              gcc
+              clang-tools
+              cli11
+              nlohmann_json
+              pugixml
+              tomlplusplus
+              yaml-cpp
+            ];
           };
         });
     };
