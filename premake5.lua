@@ -3,7 +3,7 @@ workspace "cppcli"
     architecture "x86_64"
     configurations { "Debug", "Release" }
     language "C++"
-    cppdialect "C++20"
+    cppdialect "C++23"
     targetdir "build/bin/%{cfg.buildcfg}"
     objdir "build/obj/%{cfg.buildcfg}"
 

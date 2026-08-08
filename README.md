@@ -1,6 +1,6 @@
 # cppcli
 
-An example C++20 command-line application with a dependency-free command parser.
+An example C++23 command-line application with a dependency-free command parser.
 
 ## Build
 

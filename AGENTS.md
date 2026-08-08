@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-`cppcli` is a dependency-free C++20 example CLI. It currently provides help, version, and `greet [NAME]` commands.
+`cppcli` is a dependency-free C++23 example CLI. It currently provides help, version, and `greet [NAME]` commands.
 
 ## Architecture & Data Flow
 
@@ -33,7 +33,7 @@ Premake places binaries in `build/bin/<Configuration>/` and objects in `build/ob
 
 ## Code Conventions & Common Patterns
 
-- Use C++20 and standard-library facilities; avoid dependencies unless necessary.
+- Use C++23 and standard-library facilities; avoid dependencies unless necessary.
 - Prefer non-owning `std::span` and `std::string_view` when parsing arguments; do not allocate or copy input needlessly.
 - Keep constants `constexpr` and internal symbols in an anonymous namespace.
 - Use early-return guards for validation and flat command dispatch rather than nested conditionals.
@@ -45,7 +45,7 @@ Premake places binaries in `build/bin/<Configuration>/` and objects in `build/ob
 ## Important Files
 
 - `src/main.cpp`: entry point, usage text, parser, dispatch, and command handlers.
-- `premake5.lua`: C++20 workspace, warning flags, configurations, and output paths.
+- `premake5.lua`: C++23 workspace, warning flags, configurations, and output paths.
 - `flake.nix`: reproducible package, app, and development shell definitions.
 - `README.md`: supported build and run workflow.
 - `.gitignore`: generated C/C++ and Premake build artifacts.
